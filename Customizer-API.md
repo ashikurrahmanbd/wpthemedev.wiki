@@ -1,5 +1,3 @@
-# Welcome to the wpthemedev wiki!
-
 # #WordPress Customizer API for changing header and Footer content.
 
 
