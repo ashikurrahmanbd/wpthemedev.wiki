@@ -47,3 +47,7 @@ Displaying the Copyright text on the footer frontend. have to pass the setting i
 
 <?php echo get_option('ring_customizer_copyright_setting_id'); ?>
 
+
+**************************************************
+
+
