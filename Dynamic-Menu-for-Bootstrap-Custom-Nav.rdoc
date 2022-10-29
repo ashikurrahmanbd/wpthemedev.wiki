@@ -1,0 +1,66 @@
+# Dynamic WordPress Menus for Bootstrap Custom nav
+
+First of all, Have to look at the Bootstrap nav walker from the GitHub repo
+
+https://github.com/wp-bootstrap/wp-bootstrap-navwalker
+
+Step 1:
+copy the code from class-wp-bootstrap-navwalker.php and put it into the project folder and require or include the code into function.php
+
+for me, i did create a new folder called lib
+so the folder structure is
+  ** lib
+     ** bootstrap_navwalker
+        ** navwalker.php
+
+on functions.php
+   require_once get_template_directory().'/lib/bootstrap_navwalker/navwalker.php';
+
+Step 2: Find out the actual navigation code its like the below code. Its inside the Nav tag but we need only this portion to make the dynamic menu. 
+
+on container_class we have to add the class above the ul tag. from the below code the container class should be "collapse navbar-collapse" and container id should be "navbarsExample04" 
+
+menu_class will be nav tag class "navbar-nav mr-auto"
+
+
+
+
+                        <!-- <div class="collapse navbar-collapse" id="navbarsExample04">
+                           <ul class="navbar-nav mr-auto">
+                              <li class="nav-item ">
+                                 <a class="nav-link" href="index.html">Home</a>
+                              </li>
+                              <li class="nav-item">
+                                 <a class="nav-link" href="about.html">About</a>
+                              </li>
+                              <li class="nav-item">
+                                 <a class="nav-link" href="service.html">Service</a>
+                              </li>
+                              <li class="nav-item active">
+                                 <a class="nav-link" href="blog.html">Blog</a>
+                              </li>
+                              <li class="nav-item">
+                                 <a class="nav-link" href="contact.html">Contact Us</a>
+                              </li>
+                           </ul>
+                        </div> -->
+
+                        <?php 
+
+                           wp_nav_menu( array(
+                              'theme_location'  => 'primary-menu',
+                              'depth'           => 2, // 1 = no dropdowns, 2 = with dropdowns.
+                              'container'       => 'div',
+                              'container_class' => 'collapse navbar-collapse',
+                              'container_id'    => 'navbarsExample04',
+                              'menu_class'      => 'navbar-nav mr-auto',
+                              'fallback_cb'     => 'WP_Bootstrap_Navwalker::fallback',
+                              'walker'          => new WP_Bootstrap_Navwalker(),
+                           ) );
+                        
+                        ?>
+
+
+That's all we are done. Our menu is now dynamic
+
+                       
