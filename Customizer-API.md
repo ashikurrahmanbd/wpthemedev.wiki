@@ -1,7 +1,7 @@
 # #WordPress Customizer API for changing header and Footer content.
 
+// Header Footer Dynamic options using Customizer API
 
-// Header Footer Dyanmic options using Customizer API
 
 function ring_header_footer_customize($wp_customize){
 
